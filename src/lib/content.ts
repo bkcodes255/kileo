@@ -1,5 +1,15 @@
 export const experience = [
   {
+    range: "2026–now",
+    title: "Business Intelligence Analyst",
+    org: "Acextic Corporation",
+    place: "remote",
+    bullets: [
+      "Build a multi-tenant bid qualification platform with Claude Code, with 400+ automated tests and CI on every change.",
+      "Built the sourcing and scoring pipeline: a SAM.gov connector, email intake through signed webhooks with a review queue, PDF attachment reading, and a 100-point match score checked against reviewer judgment.",
+    ],
+  },
+  {
     range: "2024–2026",
     title: "Graduate Research Assistant",
     org: "Arkansas State University",
@@ -72,11 +82,11 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    code: "ENTRY-BRMK",
-    title: "BRMK Ops Platform",
+    code: "ENTRY-LOANS",
+    title: "Loan Management & Accounting Platform",
     status: "AUDITED",
     summary:
-      "Financial operations system for a family-owned microfinance lender: a React front end (PKCE auth with role-based routing) over a governed Postgres/Supabase backend where postings are double-entry and must balance, approvals go through a maker-checker flow, and access is enforced by row-level security.",
+      "Loan management and general-ledger system for a small microfinance lender: a React front end (PKCE auth with role-based routing) over a governed Postgres/Supabase backend where postings are double-entry and must balance, approvals go through a maker-checker flow, and access is enforced by row-level security.",
     stats: [
       { label: "GL engine", value: "double-entry, balance-asserted" },
       { label: "Front end", value: "React + Vite" },
@@ -86,7 +96,7 @@ export const projects: Project[] = [
       { label: "Engagement", value: "independent build" },
     ],
     detail:
-      "An independent systems build, not a consulting engagement or a staff role. This repo covers only the schema, migration, and reporting layer: synthetic data, no production code. The live webapp (Dashboard and Borrower-register screens shipped; loan origination and repayments in progress) stays private.",
+      "An independent project, in production use. The public repo covers only the schema, migration, and reporting layer: synthetic data, no production code. The live web app stays private.",
     tech: ["React", "TypeScript", "Supabase / PostgreSQL", "PL/pgSQL", "Row-Level Security"],
     links: [
       {
@@ -97,11 +107,11 @@ export const projects: Project[] = [
     story: [
       {
         label: "The problem",
-        text: "A family-owned microfinance lender was running its general ledger the way a lot of small lenders do: spreadsheets, manual reconciliation, and trust that nobody would push a posting through without a second set of eyes. That trust doesn't hold at scale, and it doesn't survive an audit.",
+        text: "A small microfinance lender was running its general ledger the way a lot of small lenders do: spreadsheets, manual reconciliation, and trust that nobody would push a posting through without a second set of eyes. That trust doesn't hold at scale, and it doesn't survive an audit.",
       },
       {
         label: "Why it mattered",
-        text: "It's family. The people depending on this ledger being right are people I know, and my own background in accounts payable and audit (TotalEnergies, Shrewd & Associates) meant I could see exactly where the risk lived: unreconciled accounts, approvals with no trail, access that wasn't actually scoped to role.",
+        text: "My background in accounts payable and audit (TotalEnergies, Shrewd & Associates) meant I could see where the risk lived: unreconciled accounts, approvals with no trail, access that wasn't actually scoped to role.",
       },
       {
         label: "The approach",
@@ -109,7 +119,7 @@ export const projects: Project[] = [
       },
       {
         label: "Building it",
-        text: "A 23-table schema across 6 domains, PL/pgSQL enforcing the balance and classification rules at the database layer, row-level security scoping access by role, and a React/Vite front end with PKCE auth. I built the schema, migrations, and reporting layer with Claude Code. This repo is the sanitized version; the live webapp (Dashboard and Borrower-register screens shipped, loan origination and repayments in progress) stays private because it's a real institution's data.",
+        text: "A 23-table schema across 6 domains, PL/pgSQL enforcing the balance and classification rules at the database layer, row-level security scoping access by role, and a React/Vite front end with PKCE auth. I built the schema, migrations, and reporting layer with Claude Code. The public repo is the sanitized version. The live web app stays private because it holds a real institution's data.",
       },
     ],
   },
@@ -118,7 +128,7 @@ export const projects: Project[] = [
     title: "S/4HANA FI Configuration",
     status: "IN PROGRESS",
     summary:
-      "A running configuration log from SAP S/4HANA 2023: company codes, ledgers and fiscal year variants, G/L and cost-center master data, Business Partner and CVI setup. Each entry records the transaction code, what got configured, and screenshots of the system state. Part of the S4F12 track toward the C_TS4FI certification exam.",
+      "A running configuration log from SAP S/4HANA 2023: company codes, ledgers and fiscal year variants, G/L and cost-center master data, Business Partner and CVI setup. Each entry records the transaction code, what got configured, and screenshots of the system state. Part of the S4F12 track toward the C_TS4FI_2601 certification exam.",
     stats: [
       { label: "Org structure", value: "company codes, ledgers, FYVs" },
       { label: "Master data", value: "G/L groups, cost centers, BP / CVI" },
@@ -196,8 +206,8 @@ export const sapCourses = [
   },
   { code: "S4F13", name: "Additional FI Configuration", status: "next" },
   {
-    code: "C_TS4FI",
-    name: "SAP Certified Associate — SAP S/4HANA for Financial Accounting Associates",
+    code: "C_TS4FI_2601",
+    name: "SAP Certified - SAP S/4HANA Cloud Private Edition, Financial Accounting",
     status: "goal",
   },
 ] as const;
@@ -297,7 +307,7 @@ export const sapConfigLog = [
           { src: "/work/sap-proof/ex9-3-customer-acc-group.webp", caption: "Creating the customer account group + number range" },
         ],
       },
-      { ex: 10, done: false, tcode: "—", config: "Created customer/vendor Business Partners and configured field status" },
+      { ex: 10, done: true, tcode: "—", config: "Created customer/vendor Business Partners and configured field status" },
       { ex: 11, done: false, tcode: "—", config: "Configured sensitive-field dual control on Business Partner records" },
     ],
   },
