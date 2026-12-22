@@ -12,7 +12,7 @@ export function Nav() {
         <a href="#top" className="font-heading text-sm font-bold tracking-tight">
           BRIAN KILEO
         </a>
-        <ul className="flex items-center gap-5 font-mono text-xs tracking-wide text-ink-soft uppercase">
+        <ul className="flex items-center gap-2.5 font-mono text-xs tracking-wide text-ink-soft uppercase sm:gap-5">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
