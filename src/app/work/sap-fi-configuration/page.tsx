@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "SAP S/4HANA FI Configuration — Brian Kileo",
   description:
     "Configuration log across SAP's S4F12 (FI Customizing: GL, AP, AR) certification track.",
+  alternates: { canonical: "/work/sap-fi-configuration" },
 };
 
 export default function SapConfigPage() {
@@ -32,8 +33,8 @@ export default function SapConfigPage() {
       </h1>
       <p className="mt-4 max-w-2xl text-ink-soft">
         Configuration exercises worked through in a SAP S/4HANA 2023 practice
-        tenant, on the S4F12 track (Customizing FI: GL, AP, AR) toward the SAP
-        Certified Associate exam (C_TS4FI). This is a training-system log, not
+        tenant, on the S4F12 track (Customizing FI: GL, AP, AR) toward SAP&apos;s
+        Financial Accounting certification exam (C_TS4FI_2601). This is a training-system log, not
         a production build. Each row is a real exercise: the T-code and what
         got configured.
       </p>
@@ -140,6 +141,12 @@ export default function SapConfigPage() {
           )}
         </ul>
       </section>
+
+      <p className="mt-10 text-xs text-ink-soft">
+        SAP and SAP S/4HANA are trademarks or registered trademarks of SAP SE
+        in Germany and other countries. This page is not affiliated with or
+        endorsed by SAP SE.
+      </p>
     </main>
   );
 }

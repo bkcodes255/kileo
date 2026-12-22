@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  Source of src/app/opengraph-image.png, the card people see when the site is
+  shared. If the headline or the ledger in Hero.tsx changes, change it here,
+  open this file at 1200 x 630 and save a screenshot over the PNG.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Link card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=block"
+    />
+    <style>
+      :root {
+        --paper: #eceef0;
+        --ink: #14202b;
+        --ink-soft: #4a5a68;
+        --card: #f3f4f2;
+        --rule: #d3d7da;
+        --credit: #a63d2e;
+        --verified: #1f6f5c;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 34px;
+        width: 1200px;
+        height: 630px;
+        padding: 0 72px 0 112px;
+        overflow: hidden;
+        color: var(--ink);
+        background: repeating-linear-gradient(
+            to bottom,
+            transparent 0 44px,
+            color-mix(in srgb, var(--ink-soft) 10%, transparent) 44px 45px
+          )
+          var(--paper);
+        font-family: "IBM Plex Mono", monospace;
+      }
+      body::before {
+        position: absolute;
+        inset-block: 0;
+        left: 64px;
+        width: 2px;
+        background: color-mix(in srgb, var(--credit) 35%, transparent);
+        content: "";
+      }
+      .who {
+        color: var(--ink-soft);
+        font-size: 25px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font: 700 80px/1.08 "Space Grotesk", sans-serif;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      .ledger {
+        padding: 26px 32px;
+        border: 2px solid var(--rule);
+        border-radius: 12px;
+        background: var(--card);
+        font-size: 28px;
+        line-height: 1.5;
+      }
+      .line {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        white-space: nowrap;
+      }
+      .line i {
+        flex: 1;
+        border-bottom: 3px dotted var(--rule);
+      }
+      .side {
+        width: 58px;
+      }
+      .soft {
+        color: var(--ink-soft);
+      }
+      .ok {
+        color: var(--verified);
+      }
+      .total {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 2px solid var(--rule);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="who">Brian Kileo · CPA (T) · SAP FI · MBA Business Analytics</p>
+    <h1>I build systems that have to balance. Literally!</h1>
+    <div class="ledger">
+      <div class="line">
+        <span class="side soft">DR</span><span>Finance &amp; audit</span><i></i
+        ><span class="soft">CPA (T) · SAP FI · 4yr AP/audit</span>
+      </div>
+      <div class="line">
+        <span class="side ok">CR</span><span>Data &amp; build</span><i></i
+        ><span class="soft">Python · SQL · PostgreSQL</span>
+      </div>
+      <div class="line total">
+        <span class="side">BAL</span><span>→ the same person does both</span><i></i
+        ><span class="ok">✓ BALANCED</span>
+      </div>
+    </div>
+  </body>
+</html>
