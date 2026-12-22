@@ -24,8 +24,8 @@ Cloudflare's local server, including the 404 page and the caching rules.
 
 ## Publish it
 
-Merging to `master` publishes the site through Cloudflare Workers Builds. The
-settings are in `wrangler.jsonc`.
+Merging to `master` publishes the site. Cloudflare Workers Builds runs
+`npm run build`, then `npx wrangler deploy`, which reads `wrangler.jsonc`.
 
 ## Where things are
 

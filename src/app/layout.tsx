@@ -25,14 +25,7 @@ export const metadata: Metadata = {
   title: "Brian Kileo",
   description:
     "CPA (T), SAP FI, MBA Business Analytics. Finance systems and the data systems that back them.",
-  // "./" is each page's own address, so this covers every page.
-  alternates: { canonical: "./" },
-  openGraph: {
-    type: "website",
-    siteName: "Brian Kileo",
-    locale: "en_US",
-    url: "./",
-  },
+  openGraph: { type: "website", siteName: "Brian Kileo", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
 

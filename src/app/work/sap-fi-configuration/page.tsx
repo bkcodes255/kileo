@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "SAP S/4HANA FI Configuration — Brian Kileo",
   description:
     "Configuration log across SAP's S4F12 (FI Customizing: GL, AP, AR) certification track.",
+  alternates: { canonical: "/work/sap-fi-configuration" },
 };
 
 export default function SapConfigPage() {
