@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://briankileo.com/:path*",
+      "source": "/(.*)",
+      "destination": "https://briankileo.com/$1",
       "statusCode": 301
     }
   ]
