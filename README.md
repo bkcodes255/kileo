@@ -27,6 +27,9 @@ Cloudflare's local server, including the 404 page and the caching rules.
 Merging to `master` publishes the site. Cloudflare Workers Builds runs
 `npm run build`, then `npx wrangler deploy`, which reads `wrangler.jsonc`.
 
+The old address, briankileo.vercel.app, forwards here through `vercel.json`. Once
+nothing links to it any more, delete that file and the Vercel project.
+
 ## Where things are
 
 | What | Where |
