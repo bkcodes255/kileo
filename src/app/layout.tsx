@@ -21,9 +21,19 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://briankileo.com"),
   title: "Brian Kileo",
   description:
-    "Brian Kileo — CPA (T), SAP FI, MBA Business Analytics. Finance systems and the data systems that back them.",
+    "CPA (T), SAP FI, MBA Business Analytics. Finance systems and the data systems that back them.",
+  // "./" is each page's own address, so this covers every page.
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: "Brian Kileo",
+    locale: "en_US",
+    url: "./",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

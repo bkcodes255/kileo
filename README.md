@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# briankileo.com
 
-## Getting Started
+My portfolio site. It's a Next.js app exported as static files, so there is no
+server behind it.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site opens at http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Check it the way Cloudflare serves it
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+`npm run build` writes the site to `out/`. `npm start` serves that folder with
+Cloudflare's local server, including the 404 page and the caching rules.
 
-To learn more about Next.js, take a look at the following resources:
+## Publish it
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Merging to `master` publishes the site through Cloudflare Workers Builds. The
+settings are in `wrangler.jsonc`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things are
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| What | Where |
+|---|---|
+| Work, experience and project text | `src/lib/content.ts` |
+| Resume download | `public/resume.pdf` |
+| Card shown when the link is shared | `src/app/opengraph-image.png`, drawn from `design/link-card.html` |
+| Addresses given to search engines | `src/app/sitemap.xml` |
