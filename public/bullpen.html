@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The Bullpen</title>
+<!-- A home screen launcher for a private claude.ai page. The first visit is /bullpen#<page id>. The id is kept in
+     this browser only, so it is never in this file or sent to the server. After that, /bullpen?open goes straight there. -->
+<link rel="manifest" href="/bullpen.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/bullpen-192.png">
+<link rel="apple-touch-icon" href="/bullpen-192.png">
+<meta name="theme-color" content="#ffb3cb">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#ffb3cb;color:#17131f;font:1.0625rem/1.5 system-ui,sans-serif;text-align:center}
+img{width:112px;height:112px;border-radius:28px;box-shadow:0 0 0 4px #fff}
+h1{font-size:1.75rem;line-height:1.15;margin:6px 0 0}
+p{margin:0 0 10px;max-width:20rem}
+a{display:grid;place-items:center;width:min(100%,20rem);min-height:52px;padding:8px 20px;border-radius:14px;font-weight:600;text-decoration:none;background:#17131f;color:#fff}
+a:focus-visible{outline:3px solid #17131f;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="/bullpen-192.png" alt="" width="112" height="112">
+<h1 id="h">The Bullpen</h1>
+<p id="p">Opening.</p>
+<a id="go" hidden>Open it now</a>
+<script>
+const $=i=>document.getElementById(i),KEY='bullpen',good=s=>/^[A-Za-z0-9]{16,40}$/.test(s||'');
+let kept='';try{kept=localStorage.getItem(KEY)||''}catch{}
+const given=location.hash.slice(1),id=good(given)?given:good(kept)?kept:'',to='https://claude.ai/artifact/'+id;
+if(!id)$('p').textContent='Open this page once from your own link, and it will remember where to go.';
+else if(given!==id&&location.search==='?open')location.replace(to);
+else{
+  let saved=kept===id;
+  // A different page never replaces the kept one by itself.
+  if(!kept)try{localStorage.setItem(KEY,id);saved=localStorage.getItem(KEY)===id}catch{}
+  $('p').textContent=saved?'Tap the ⋮ menu, then “Add to Home screen”.':kept?'This link is for a different page than the one saved here.':'This browser won’t remember the page, so the icon can’t work here.';
+  $('go').href=to;$('go').hidden=false;
+  // The icon must save the short address, not the one with the id in it.
+  if(saved)history.replaceState(null,'','/bullpen?open');
+}
+</script>
+</body>
+</html>

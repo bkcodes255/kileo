@@ -1,0 +1,15 @@
+{
+  "id": "/bullpen",
+  "name": "The Bullpen",
+  "short_name": "The Bullpen",
+  "start_url": "/bullpen?open",
+  "scope": "/bullpen",
+  "display": "browser",
+  "background_color": "#ffb3cb",
+  "theme_color": "#ffb3cb",
+  "icons": [
+    { "src": "/bullpen-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/bullpen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/bullpen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
