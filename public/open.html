@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Blocks everything outside this file, visitor counting included, so the address is never reported anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Open in Claude</title>
+<!-- Passes a Claude Code session link on to the Claude app: /open#session_<id>.
+     The id sits after the # so it never reaches the server. Only ids are accepted, never whole addresses. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141218);--ink:light-dark(#17131f,#f3f0f7);--soft:light-dark(#5d5768,#b2abbf)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 system-ui,sans-serif;text-align:center}
+h1{font-size:1.75rem;line-height:1.15;margin:0}
+p{margin:0 0 10px;color:var(--soft);max-width:22rem}
+a{display:grid;place-items:center;width:min(100%,20rem);min-height:52px;padding:8px 20px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
+a+a{background:none;color:inherit;box-shadow:inset 0 0 0 2px}
+a:focus-visible{outline:3px solid #8a63ff;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1 id="h">Opening Claude</h1>
+<p id="p">If nothing happens, tap the first button.</p>
+<a id="app" hidden>Open in the app</a>
+<a id="web" hidden>Open on the web</a>
+<noscript><p>This page needs JavaScript to open the app.</p></noscript>
+<script>
+const $=i=>document.getElementById(i);
+function run(){
+  const id=location.hash.slice(1),ok=/^(session|cse)_[A-Za-z0-9_-]{8,80}$/.test(id);
+  $('app').hidden=$('web').hidden=!ok;
+  $('h').textContent=ok?'Opening Claude':'Nothing to open';
+  $('p').textContent=ok?'If nothing happens, tap the first button.':'This page only works from a session link.';
+  if(!ok)return;
+  $('app').href='claude://code/'+id;
+  $('web').href='https://claude.ai/code/'+id;
+  setTimeout(()=>{location.href=$('app').href},100);
+}
+addEventListener('hashchange',run);
+addEventListener('load',run);
+</script>
+</body>
+</html>
