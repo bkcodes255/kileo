@@ -4,7 +4,7 @@
   "short_name": "The Bullpen",
   "start_url": "/bullpen?open",
   "scope": "/bullpen",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#ffb3cb",
   "theme_color": "#ffb3cb",
   "icons": [
